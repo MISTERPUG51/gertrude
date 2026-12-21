@@ -156,3 +156,41 @@ Below are tables for all of the control signals. In the first table, all signals
 |5    |Input A OUT       |Low   |
 |6    |Input B OUT       |Low   |
 |7    |Unused            |N/A   |
+
+## Module Bus
+The PCB version of Gertrude is made up of multiple modules which are connected together with a backplane. The bus on the backplane which connects all of the modules together is called the module bus. The module bus is 64 pins.
+
+|Pin #|Signal             |Pin #|Signal                                           |
+|-----|-------------------|-----|-------------------------------------------------|
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
+|0    |                   |0    |                                                 |
