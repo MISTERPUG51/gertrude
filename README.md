@@ -12,3 +12,5 @@ The B register is an 8-bit register comprised of two 74LS173s. A 74LS245 buffer 
 The sum register is an 8-bit read-only register. More information about this register can be found in the section about the ALU.
 ### C/D registers
 The C and D registers are identical to the A and B registers, but they are not connected to the ALU. These registers are usually used to temporarily store a memory address during execution of certain instructions. You can use these registers in programs, as long as you do not use any instructions that overwrite the data stored in them.
+### Memory Address Registers
+These registers hold the address for accessing data from memory. More information about these registers can be found in the section about the system memory.
