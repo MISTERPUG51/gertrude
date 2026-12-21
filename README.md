@@ -249,3 +249,9 @@ The PCB version of Gertrude is made up of multiple modules which are connected t
 | 2A | HALT | Halt computer |
 
 *Not implemented yet
+
+
+## Programming the Computer
+Enough yapping about how it works. How do you program it? You can program this computer in multiple ways:
+1. Spend an entire week writing a simple program using a hex editor and the opcodes in the table above, bang your head against a wall, cry into a pillow, and come to the realization that you just wasted an entire week and still don't have a good program. (not recommended)
+2. Write programs in assembly with [customasm](https://github.com/hlorenzi/customasm) and copy the contents of programs/asm/template.asm to the beginning of your program. (recommended)
