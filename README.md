@@ -1,6 +1,6 @@
 # Gertrude
-Gertrude is a TTL-based computer with no CPU.
-### Why "Gertrude"?
+Gertrude is a TTL-based computer with no CPU. It is based on [Ben Eater's 8-bit CPU project](https://eater.net/8bit), but I added a lot of stuff to it. Some of the things I added include a 16-bit memory address space, multiple registers, and a stack pointer.
+
 Most people think "Gertrude" is an ugly name. Since this computer is slow, expensive, and just overall a very inefficient design, I thought the name was perfect for it.
 
 ## Overview of registers
