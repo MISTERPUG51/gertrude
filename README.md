@@ -65,7 +65,12 @@ Gertrude does not have any dedicated hardware to invert the accumulator. Instead
 ## System Memory
 Gertrude can address up to 64KiB (65,536 bytes) using the combined 16 bits of MAR1 and MAR2. The memory can be read from or written to using two control signals: Memory IN (active high) and Memory OUT (active low).
 This is the current memory map:
-|Address range|Contents|
-|-------------|--------|
-|0000-1FFF    |ROM     |
+|Address range|Contents       |
+|-------------|---------------|
+|0000-1FFF    |ROM            |
 |2000-3FFF    |ROM (duplicate)|
+|4000-5FFF    |ROM (duplicate)|
+|6000-7FFF    |ROM (duplicate)|
+|8000-FEFF    |RAM (WRAM)     |
+|FF00-FFFF    |RAM (stack)    |
+Because of the way I have the address decoding set up, the AT28C64B EEPROM occupies half of the address space despite only holding a quarter of that data.
