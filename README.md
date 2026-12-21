@@ -17,5 +17,7 @@ There are two memory address registers, MAR1 and MAR2. MAR1 and MAR2 are identic
 ### Instruction register
 The instruction register is an 8-bit comprised of two 74LS173s. Unlike other registers, this register is write-only (the contents cannot be put out on the bus). The output of this register is fed directly into the control logic.
 ### Program counter
-
+The program counter is a 16-bit counter. It is made of 4 74LS161 counters. Each byte is treated like a normal register. PC1 is the low byte, and PC2 is the high byte. The program counter is used to keep track of where the computer is in a program. During a jump instruction, the program counter is loaded with a new memory address.
+###Output register
+The output register is a write-only 8-bit register comprised of two 74LS173s. The outputs of the '173s are connected to 4 7-segment displays through some additional circuitry. The logic that drives the displays is almost identical to Ben Eater's original design.
 
