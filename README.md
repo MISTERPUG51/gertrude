@@ -3,6 +3,9 @@ Gertrude is a TTL-based computer with no CPU. It is based on [Ben Eater's 8-bit 
 
 Most people think "Gertrude" is an ugly name. Since this computer is slow, expensive, and just overall a very inefficient design, I thought the name was perfect for it.
 
+The breadboard version of this computer works. Since I made the schematics after building it, I do not know if the schematics are actually functional and free from mistakes. I also have not tested the PCBs yet. Once I order the PCBs and assemble everything, hopefully it all works. Until then, I cannot guarantee that the schematics and gerber files in this repository are functional and accurate.
+
+
 ## Overview of registers
 ### A register (accumulator)
 The accumulator is an 8-bit register comprised of two 74LS173s. A 74LS245 buffer IC is used to connect the accumulator output to the data bus. The accumulator is where the result of most ALU operations are stored.
