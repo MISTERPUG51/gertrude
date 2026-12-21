@@ -144,3 +144,15 @@ Below are tables for all of the control signals. In the first table, all signals
 |5    |Index register count enable  |High             |
 |6    |Stack pointer count enable   |High             |
 |7    |Unused                       |N/A              |
+
+#### EEPROM 3
+|Bit #|Control signal    |Active|
+|-----|------------------|------|
+|0    |Index register OUT|Low   |
+|1    |Stack pointer OUT |Low   |
+|2    |Unused            |N/A   |
+|3    |Unused            |N/A   |
+|4    |Unused            |N/A   |
+|5    |Input A OUT       |Low   |
+|6    |Input B OUT       |Low   |
+|7    |Unused            |N/A   |
