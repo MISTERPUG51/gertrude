@@ -48,6 +48,16 @@ The input for the carry flag on the flags register is connected directly to the 
 ##### Zero flag
 The zero flag is active if the value in the SUM register was equal to zero when the flags were last updated. Gertrude checks if the SUM is zero by using 4 NOR gates and two AND gates. The output of the final AND gate (which represents whether the SUM is zero) is fed into the input for the zero flag on the flags register.
 
+### Additional ALU functions (OR, AND, ROL, ROR, XOR, NOT)
+#### OR
+Gertrude uses two 74LS32 quad OR gate ICs to OR the accumulator and the B register. The outputs of these gates are connected to the bus through a 74LS245 buffer.
+#### AND
+Two 74LS08 quad AND gates are used to AND the accumulator with the B register. The outputs of these gates are connected through the bus through a 74LS245 buffer.
+#### Rotate left (ROL)
+To rotate the accumulator left, the accumulator is connected to the bus through a 74LS245 buffer. The inputs to the buffer are shifted so that the output will always be the same as the accumulator shifted left by 1 bit.
+#### Rotate right (ROR)
+To rotate the accumulator right, the accumulator is connected to the bus through a 74LS245 buffer. The inputs to the buffer are shifted so that the output will always be the same as the accumulator shifted right by 1 bit.
+
 
 
 
