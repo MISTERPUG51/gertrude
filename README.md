@@ -41,6 +41,12 @@ When subtracting a byte from the accumulator, Gertrude does 2 steps, just like a
 2. Store the SUM register into the accumulator while keeping the subtract signal active. Just like adding, the flags are updated during the same clock cycle.
 
 #### ALU flags
+The flags register is a 4-bit register built from a single 74LS173. It cannot be read or written to using the system bus, so that's why it isn't listed in the "Overview of registers" section above. Bit 0 is the carry flag, and bit 1 is the zero flag. Bits 3 and 4 are unused. During ADD and SUBTRACT instructions (and a few others), the flags are updated.
+
+##### Carry flag
+The input for the carry flag on the flags register is connected directly to the Carry Out signal from the high adder in the ALU.
+##### Zero flag
+The zero flag is active if the value in the SUM register was equal to zero when the flags were last updated. Gertrude checks if the SUM is zero by using 4 NOR gates and two AND gates. The output of the final AND gate (which represents whether the SUM is zero) is fed into the input for the zero flag on the flags register.
 
 
 
