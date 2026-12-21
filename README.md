@@ -57,7 +57,10 @@ Two 74LS08 quad AND gates are used to AND the accumulator with the B register. T
 To rotate the accumulator left, the accumulator is connected to the bus through a 74LS245 buffer. The inputs to the buffer are shifted so that the output will always be the same as the accumulator shifted left by 1 bit.
 #### Rotate right (ROR)
 To rotate the accumulator right, the accumulator is connected to the bus through a 74LS245 buffer. The inputs to the buffer are shifted so that the output will always be the same as the accumulator shifted right by 1 bit.
-
+#### XOR
+Gertrude uses two 74LS86 quad XOR gates to XOR the accumulator with the B register. The outputs of these gates are connected to the bus through a 74LS245 buffer.
+#### NOT
+Gertrude does not have any dedicated hardware to invert the accumulator. Instead, the accumulator can be inverted by loading the B register with 0xFF and XORing the accumulator with the B register.
 
 
 
