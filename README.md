@@ -62,5 +62,5 @@ Gertrude uses two 74LS86 quad XOR gates to XOR the accumulator with the B regist
 #### NOT
 Gertrude does not have any dedicated hardware to invert the accumulator. Instead, the accumulator can be inverted by loading the B register with 0xFF and XORing the accumulator with the B register.
 
-
-
+## System Memory
+Gertrude can address up to 64KiB (65,536 bytes) using the combined 16 bits of MAR1 and MAR2. The memory can be read from or written to using two control signals: Memory IN (active high) and Memory OUT (active low).
