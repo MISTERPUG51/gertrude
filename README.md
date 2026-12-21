@@ -85,3 +85,21 @@ The control logic drives all 48 (I told you this design was inefficient!) of Ger
 The microinstruction counter consists of a single 74LS161 4-bit counter. It determines which step of the current instruction is being executed. This counter increments every clock cycle on the falling edge of the clock (the rising edge of the inverted clock signal).
 ### Instruction register
 This register holds the current instruction. More on this register can be found above in the "Overview of Registers" section.
+### Microcode decoding
+Three EEPROMs (2 AT28C256s and 1 AT28C64B) are used to drive the 48-bit control word. The address for the EEPROMs is determined by the flags, the microinstruction counter, and the instruction register.
+|Bit|Source    |
+|---|----------|
+|A0 |S0        |
+|A1 |S1        |
+|A2 |S4        |
+|A3 |S3        |
+|A4 |INS0      |
+|A5 |INS1      |
+|A6 |INS2      |
+|A7 |INS3      |
+|A8 |INS4      |
+|A9 |INS5      |
+|A10|INS6      |
+|A11|INS7      |
+|A12|Zero flag |
+|A13|Carry flag|
