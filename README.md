@@ -26,6 +26,11 @@ The stack pointer is an 8-bit register comprised of two 74LS169 counters. It can
 The index register is identical to the stack pointer, but it does not have a dedicated purpose. You are free to use this register in programs however you want.
 
 ## Arithmetic Logic Unit (ALU)
-Gertrude's ALU is probably the most complex part of the computer. I could have built it with a couple 74LS181 ALU chips, but I decided to go the much more complicated route. 
+Gertrude's ALU is probably the most complex part of the computer. I could have built it with a couple 74LS181 ALU chips, but I decided to go the much more complicated route.
+### Adding, subtracting, and using the flags
+To add and subtract bytes, Gertrude uses two 74LS283 4-bit adders, and two 74LS86 XOR gates. The accumulator output is connected directly to the A inputs of the adders. The B inputs are connected to the outputs of the 74LS86 XOR gates. The A inputs of the XOR gates are connected to the B register. The B inputs are all connected to the subtract signal. When the subtract signal goes high, the data coming from the B register is inverted before entering the adders. The subtract signal is also connected to the Carry In pin on the lower adder.
+
+The outputs of the 74LS283 adders are treated as one 8-bit read-only register (the sum register). They are connected to the bus through a 74LS245 buffer.
+#### To add
 
 
