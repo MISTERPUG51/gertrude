@@ -78,3 +78,5 @@ The ROM is an AT28C64B 8KiB EEPROM, and the RAM is a CY62256 32KiB SRAM. Because
 
 ### Control signal wiring/address decoding circuitry
 The Memory OUT (active low) signal is connected directly to the active low Output Enable signals on both the EEPROM and the SRAM. The Memory IN (active high) signal is connected to the input of a NAND gate. The other input of the gate is connected to the system clock. The output of the NAND gate is fed into the active low Write Enable pin on the SRAM. The A15 line from the memory address (bit 7 of MAR2) is connected to the active low Chip Enable input on the EEPROM. An inverted copy of A15 is connected to the active low Chip Select input on the SRAM.
+
+
