@@ -122,3 +122,12 @@ Below are tables for all of the control signals. In these tables, all signals ar
 |4         |MAR1                |MAR1            |
 |5         |MAR2                |MAR2            |
 |6         |Memory (active high)|Memory          |
+|7         |PC1                 |PC1             |
+|8         |PC2                 |PC2             |
+|9         |D register          |D register      |
+|A         |Instruction register|OR (ALU)        |
+|B         |Stack pointer       |AND (ALU)       |
+|C         |Index register      |ROL (ALU)       |
+|D         |Unused              |ROR (ALU)       |
+|E         |Unused              |XOR (ALU)       |
+|F         |NONE                |NONE            |
