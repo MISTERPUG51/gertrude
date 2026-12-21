@@ -5,9 +5,9 @@ Most people think "Gertrude" is an ugly name. Since this computer is slow, expen
 
 ## Overview of registers
 ### A register (accumulator)
-The accumulator is an 8-bit register comprised of two 74LS173s. A 74LS245 buffer IC is used to connect the accumulator output to the bus. The accumulator is where the result of most ALU operations are stored.
+The accumulator is an 8-bit register comprised of two 74LS173s. A 74LS245 buffer IC is used to connect the accumulator output to the data bus. The accumulator is where the result of most ALU operations are stored.
 ### B register (operand)
-The B register is an 8-bit register comprised of two 74LS173s. A 74LS245 buffer IC is used to connect the B register output to the bus. This register is mostly used to store an operand for use with an ALU operation.
+The B register is an 8-bit register comprised of two 74LS173s. A 74LS245 buffer IC is used to connect the B register output to the data bus. This register is mostly used to store an operand for use with an ALU operation.
 ### Sum register
 The sum register is an 8-bit read-only register. More information about this register can be found in the section about the ALU.
 ### C/D registers
@@ -15,7 +15,7 @@ The C and D registers are identical to the A and B registers, but they are not c
 ### Memory Address Registers
 There are two memory address registers, MAR1 and MAR2. MAR1 and MAR2 are identical to the A, B, C, and D registers. These two 8-bit registers are used to store a 16-bit memory address. MAR1 holds the low byte, and MAR2 holds the high byte. When reading data from memory, the computer uses these registers to control which byte is being accessed.
 ### Instruction register
-The instruction register is an 8-bit comprised of two 74LS173s. Unlike other registers, this register is write-only (the contents cannot be put out on the bus). The output of this register is fed directly into the control logic.
+The instruction register is an 8-bit comprised of two 74LS173s. Unlike other registers, this register is write-only (the contents cannot be put out on the data bus). The output of this register is fed directly into the control logic.
 ### Program counter
 The program counter is a 16-bit counter. It is made of 4 74LS161 counters. Each byte is treated like a normal register. PC1 is the low byte, and PC2 is the high byte. The program counter is used to keep track of where the computer is in a program. During a jump instruction, the program counter is loaded with a new memory address.
 ###Output register
@@ -30,7 +30,7 @@ Gertrude's ALU is probably the most complex part of the computer. I could have b
 ### Adding, subtracting, and using the flags
 To add and subtract bytes, Gertrude uses two 74LS283 4-bit adders, and two 74LS86 XOR gates. The accumulator output is connected directly to the A inputs of the adders. The B inputs are connected to the outputs of the 74LS86 XOR gates. The A inputs of the XOR gates are connected to the B register. The B inputs are all connected to the subtract signal. When the subtract signal goes high, the data coming from the B register is inverted before entering the adders. The subtract signal is also connected to the Carry In pin on the lower adder.
 
-The outputs of the 74LS283 adders are treated as one 8-bit read-only register (the sum register). They are connected to the bus through a 74LS245 buffer.
+The outputs of the 74LS283 adders are treated as one 8-bit read-only register (the sum register). They are connected to the data bus through a 74LS245 buffer.
 #### Adding a byte to the accumulator
 When adding a value to the accumulator, Gertrude does 2 steps:
 1. Load the operand into the B register.
@@ -41,7 +41,7 @@ When subtracting a byte from the accumulator, Gertrude does 2 steps, just like a
 2. Store the SUM register into the accumulator while keeping the subtract signal active. Just like adding, the flags are updated during the same clock cycle.
 
 #### ALU flags
-The flags register is a 4-bit register built from a single 74LS173. It cannot be read or written to using the system bus, so that's why it isn't listed in the "Overview of registers" section above. Bit 0 is the carry flag, and bit 1 is the zero flag. Bits 3 and 4 are unused. During ADD and SUBTRACT instructions (and a few others), the flags are updated.
+The flags register is a 4-bit register built from a single 74LS173. It cannot be read or written to using the data bus, so that's why it isn't listed in the "Overview of registers" section above. Bit 0 is the carry flag, and bit 1 is the zero flag. Bits 3 and 4 are unused. During ADD and SUBTRACT instructions (and a few others), the flags are updated.
 
 ##### Carry flag
 The input for the carry flag on the flags register is connected directly to the Carry Out signal from the high adder in the ALU.
@@ -50,15 +50,15 @@ The zero flag is active if the value in the SUM register was equal to zero when 
 
 ### Additional ALU functions (OR, AND, ROL, ROR, XOR, NOT)
 #### OR
-Gertrude uses two 74LS32 quad OR gate ICs to OR the accumulator and the B register. The outputs of these gates are connected to the bus through a 74LS245 buffer.
+Gertrude uses two 74LS32 quad OR gate ICs to OR the accumulator and the B register. The outputs of these gates are connected to the data bus through a 74LS245 buffer.
 #### AND
-Two 74LS08 quad AND gates are used to AND the accumulator with the B register. The outputs of these gates are connected through the bus through a 74LS245 buffer.
+Two 74LS08 quad AND gates are used to AND the accumulator with the B register. The outputs of these gates are connected through the data bus through a 74LS245 buffer.
 #### Rotate left (ROL)
-To rotate the accumulator left, the accumulator is connected to the bus through a 74LS245 buffer. The inputs to the buffer are shifted so that the output will always be the same as the accumulator shifted left by 1 bit.
+To rotate the accumulator left, the accumulator is connected to the data bus through a 74LS245 buffer. The inputs to the buffer are shifted so that the output will always be the same as the accumulator shifted left by 1 bit.
 #### Rotate right (ROR)
-To rotate the accumulator right, the accumulator is connected to the bus through a 74LS245 buffer. The inputs to the buffer are shifted so that the output will always be the same as the accumulator shifted right by 1 bit.
+To rotate the accumulator right, the accumulator is connected to the data bus through a 74LS245 buffer. The inputs to the buffer are shifted so that the output will always be the same as the accumulator shifted right by 1 bit.
 #### XOR
-Gertrude uses two 74LS86 quad XOR gates to XOR the accumulator with the B register. The outputs of these gates are connected to the bus through a 74LS245 buffer.
+Gertrude uses two 74LS86 quad XOR gates to XOR the accumulator with the B register. The outputs of these gates are connected to the data bus through a 74LS245 buffer.
 #### NOT
 Gertrude does not have any dedicated hardware to invert the accumulator. Instead, the accumulator can be inverted by loading the B register with 0xFF and XORing the accumulator with the B register.
 
@@ -106,7 +106,7 @@ Three EEPROMs (2 AT28C256s and 1 AT28C64B) are used to drive the 48-bit control 
 
 S0-S3 = microinstruction/step counter bits, INS0-7 = instruction bits
 
-Since these three EEPROMs only give 24 outputs, some additional circuitry is required in order for them to drive 48 control signals. Each nibble of the first EEPROM output is used to select one control signal. This is achieved by using 4 74LS138 decoder ICs. Each pair of decoders decodes one nibble from the EEPROM. The lower nibble is used to select a register to output to the bus, and the high nibble is used to select a register to load from the bus. This allows the first EEPROM to drive 32 control signals, with 2 active at any given time. EEPROMs 2 and 3 are connected directly to control signals.
+Since these three EEPROMs only give 24 outputs, some additional circuitry is required in order for them to drive 48 control signals. Each nibble of the first EEPROM output is used to select one control signal. This is achieved by using 4 74LS138 decoder ICs. Each pair of decoders decodes one nibble from the EEPROM. The lower nibble is used to select a register to output to the data bus, and the high nibble is used to select a register to load from the data bus. This allows the first EEPROM to drive 32 control signals, with 2 active at any given time. EEPROMs 2 and 3 are connected directly to control signals.
 
 All of the signals that come out of the decoders and EEPROMs 2 and 3 are active low. Control signals that need to be active high (like the Memory IN signal) are fed into inverters (except for the HALT signal, which I'll explain later).
 
