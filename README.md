@@ -16,5 +16,6 @@ The C and D registers are identical to the A and B registers, but they are not c
 There are two memory address registers, MAR1 and MAR2. MAR1 and MAR2 are identical to the A, B, C, and D registers. These two 8-bit registers are used to store a 16-bit memory address. MAR1 holds the low byte, and MAR2 holds the high byte. When reading data from memory, the computer uses these registers to control which byte is being accessed.
 ### Instruction register
 The instruction register is an 8-bit comprised of two 74LS173s. Unlike other registers, this register is write-only (the contents cannot be put out on the bus). The output of this register is fed directly into the control logic.
-###
+### Program counter
+
 
