@@ -106,9 +106,19 @@ Three EEPROMs (2 AT28C256s and 1 AT28C64B) are used to drive the 48-bit control 
 
 S0-S3 = microinstruction/step counter bits, INS0-7 = instruction bits
 
-Since these three EEPROMs only give 24 outputs, some additional circuitry is required in order for them to drive 48 control signals. Each nibble of the first EEPROM output is used to select one control signal. This is achieved by using 4 74LS138 decoder ICs. Each pair of decoders decodes one nibble from the EEPROM. This allows the first EEPROM to drive 32 control signals, with 2 active at any given time. EEPROMs 2 and 3 are connected directly to control signals.
+Since these three EEPROMs only give 24 outputs, some additional circuitry is required in order for them to drive 48 control signals. Each nibble of the first EEPROM output is used to select one control signal. This is achieved by using 4 74LS138 decoder ICs. Each pair of decoders decodes one nibble from the EEPROM. The lower nibble is used to select a register to output to the bus, and the high nibble is used to select a register to load from the bus. This allows the first EEPROM to drive 32 control signals, with 2 active at any given time. EEPROMs 2 and 3 are connected directly to control signals.
 
 All of the signals that come out of the decoders and EEPROMs 2 and 3 are active low. Control signals that need to be active high (like the Memory IN signal) are fed into inverters.
 
-Below is a table of all of the control signals.
+Below are tables for all of the control signals. In these tables, all signals are active low unless otherwise specified.
+#### EEPROM 1
 
+|Register #|High nibble (IN)    |Low nibble (OUT)|
+|----------|--------------------|----------------|
+|0         |Accumulator         |Accumulator     |
+|1         |B register          |B register      |
+|2         |C register          |C register      |
+|3         |Output register     |SUM register    |
+|4         |MAR1                |MAR1            |
+|5         |MAR2                |MAR2            |
+|6         |Memory (active high)|Memory          |
