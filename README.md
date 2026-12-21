@@ -13,4 +13,5 @@ The sum register is an 8-bit read-only register. More information about this reg
 ### C/D registers
 The C and D registers are identical to the A and B registers, but they are not connected to the ALU. These registers are usually used to temporarily store a memory address during execution of certain instructions. You can use these registers in programs, as long as you do not use any instructions that overwrite the data stored in them.
 ### Memory Address Registers
-These registers hold the address for accessing data from memory. More information about these registers can be found in the section about the system memory.
+There are two memory address registers, MAR1 and MAR2. MAR1 and MAR2 are identical to the A, B, C, and D registers. These two 8-bit registers are used to store a 16-bit memory address. MAR1 holds the low byte, and MAR2 holds the high byte. When reading data from memory, the computer uses these registers to control which byte is being accessed.
+
