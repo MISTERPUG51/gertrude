@@ -108,3 +108,7 @@ S0-S3 = microinstruction/step counter bits, INS0-7 = instruction bits
 
 Since these three EEPROMs only give 24 outputs, some additional circuitry is required in order for them to drive 48 control signals. Each nibble of the first EEPROM output is used to select one control signal. This is achieved by using 4 74LS138 decoder ICs. Each pair of decoders decodes one nibble from the EEPROM. This allows the first EEPROM to drive 32 control signals, with 2 active at any given time. EEPROMs 2 and 3 are connected directly to control signals.
 
+All of the signals that come out of the decoders and EEPROMs 2 and 3 are active low. Control signals that need to be active high (like the Memory IN signal) are fed into inverters.
+
+Below is a table of all of the control signals.
+
