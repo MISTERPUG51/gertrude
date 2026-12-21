@@ -186,11 +186,11 @@ The PCB version of Gertrude is made up of multiple modules which are connected t
 |22   |Unused             |54   |                                                 |
 |23   |Unused             |55   |                                                 |
 |24   |Do not use         |56   |                                                 |
-|25   |                   |57   |                                                 |
-|26   |                   |58   |                                                 |
-|27   |                   |59   |                                                 |
-|28   |                   |60   |                                                 |
-|29   |                   |61   |                                                 |
-|30   |                   |62   |                                                 |
-|31   |                   |63   |                                                 |
-|32   |                   |64   |                                                 |
+|25   |A OUT              |57   |                                                 |
+|26   |B OUT              |58   |                                                 |
+|27   |C OUT              |59   |                                                 |
+|28   |Sum OUT            |60   |                                                 |
+|29   |MAR1 OUT           |61   |                                                 |
+|30   |MAR2 OUT           |62   |                                                 |
+|31   |Memory OUT         |63   |                                                 |
+|32   |PC1 OUT            |64   |                                                 |
