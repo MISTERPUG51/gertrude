@@ -25,4 +25,7 @@ The stack pointer is an 8-bit register comprised of two 74LS169 counters. It can
 ### Index register
 The index register is identical to the stack pointer, but it does not have a dedicated purpose. You are free to use this register in programs however you want.
 
+## Arithmetic Logic Unit (ALU)
+Gertrude's ALU is probably the most complex part of the computer. I could have built it with a couple 74LS181 ALU chips, but I decided to go the much more complicated route. 
+
 
