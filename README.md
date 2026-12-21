@@ -162,35 +162,35 @@ The PCB version of Gertrude is made up of multiple modules which are connected t
 
 |Pin #|Signal             |Pin #|Signal                                           |
 |-----|-------------------|-----|-------------------------------------------------|
-|1    |5V                 |33   |                                                 |
-|2    |5V                 |34   |                                                 |
-|3    |GND                |35   |                                                 |
-|4    |GND                |36   |                                                 |
-|5    |Reset (active high)|37   |                                                 |
-|6    |Reset (active low) |38   |                                                 |
-|7    |Clock (active high)|39   |                                                 |
-|8    |Clock (active low) |40   |                                                 |
-|9    |A IN               |41   |                                                 |
-|10   |B IN               |42   |                                                 |
-|11   |C IN               |43   |                                                 |
-|12   |OUTPUT IN          |44   |                                                 |
-|13   |MAR1 IN            |45   |                                                 |
-|14   |MAR2 IN            |46   |                                                 |
-|15   |Memory IN          |47   |                                                 |
-|16   |PC1 IN             |48   |                                                 |
-|17   |PC2 IN             |49   |                                                 |
-|18   |D IN               |50   |                                                 |
-|19   |Instruction IN     |51   |                                                 |
-|20   |Stack pointer IN   |52   |                                                 |
-|21   |Index IN           |53   |                                                 |
-|22   |Unused             |54   |                                                 |
-|23   |Unused             |55   |                                                 |
-|24   |Do not use         |56   |                                                 |
-|25   |A OUT              |57   |                                                 |
-|26   |B OUT              |58   |                                                 |
-|27   |C OUT              |59   |                                                 |
-|28   |Sum OUT            |60   |                                                 |
-|29   |MAR1 OUT           |61   |                                                 |
-|30   |MAR2 OUT           |62   |                                                 |
-|31   |Memory OUT         |63   |                                                 |
-|32   |PC1 OUT            |64   |                                                 |
+|1    |5V                 |33   |PC2 OUT                                          |
+|2    |5V                 |34   |D OUT                                            |
+|3    |GND                |35   |OR OUT                                           |
+|4    |GND                |36   |AND OUT                                          |
+|5    |Reset (active high)|37   |ROL OUT                                          |
+|6    |Reset (active low) |38   |ROR OUT                                          |
+|7    |Clock (active high)|39   |XOR OUT                                          |
+|8    |Clock (active low) |40   |Do not use                                       |
+|9    |A IN               |41   |Halt                                             |
+|10   |B IN               |42   |Subtract                                         |
+|11   |C IN               |43   |Program counter enable                           |
+|12   |OUTPUT IN          |44   |Flags IN                                         |
+|13   |MAR1 IN            |45   |Index/Stack pointer direction (low=up, high=down)|
+|14   |MAR2 IN            |46   |Index count enable                               |
+|15   |Memory IN          |47   |Stack pointer count enable                       |
+|16   |PC1 IN             |48   |Unused                                           |
+|17   |PC2 IN             |49   |Index OUT                                        |
+|18   |D IN               |50   |Stack pointer OUT                                |
+|19   |Instruction IN     |51   |Unused                                           |
+|20   |Stack pointer IN   |52   |Unused                                           |
+|21   |Index IN           |53   |Unused                                           |
+|22   |Unused             |54   |Input A OUT                                      |
+|23   |Unused             |55   |Input B OUT                                      |
+|24   |Do not use         |56   |Unused                                           |
+|25   |A OUT              |57   |Data bus (D0)                                    |
+|26   |B OUT              |58   |Data bus (D1)                                    |
+|27   |C OUT              |59   |Data bus (D2)                                    |
+|28   |Sum OUT            |60   |Data bus (D3)                                    |
+|29   |MAR1 OUT           |61   |Data bus (D4)                                    |
+|30   |MAR2 OUT           |62   |Data bus (D5)                                    |
+|31   |Memory OUT         |63   |Data bus (D6)                                    |
+|32   |PC1 OUT            |64   |Data bus (D7)                                    |
