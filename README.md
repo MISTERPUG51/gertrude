@@ -141,8 +141,6 @@ Below are tables for all of the control signals. In the first table, all signals
 |2    |Program counter enable       |High             |
 |3    |Flags IN                     |Low              |
 |4    |Index/Stack Pointer Direction|High=Down, Low=Up|
-|5    |Subtract              |High  |
-|6    |Subtract              |High  |
-|7    |Subtract              |High  |
-|8    |Subtract              |High  |
-|9    |Subtract              |High  |
+|5    |Index register count enable  |High             |
+|6    |Stack pointer count enable   |High             |
+|7    |Unused                       |N/A              |
