@@ -11,14 +11,14 @@ The B register is an 8-bit register comprised of two 74LS173s. A 74LS245 buffer 
 ### Sum register
 The sum register is an 8-bit read-only register. More information about this register can be found in the section about the ALU.
 ### C/D registers
-The C and D registers are identical to the A and B registers, but they are not connected to the ALU. These registers are usually used to temporarily store a memory address during execution of certain instructions. You can use these registers in programs, as long as you do not use any instructions that overwrite the data stored in them.
+The C and D registers are identical to the A and B registers, but they are not connected to the ALU. These registers are usually used to temporarily store a memory address during execution of certain instructions.
 ### Memory Address Registers
 There are two memory address registers, MAR1 and MAR2. MAR1 and MAR2 are identical to the A, B, C, and D registers. These two 8-bit registers are used to store a 16-bit memory address. MAR1 holds the low byte, and MAR2 holds the high byte. When reading data from memory, the computer uses these registers to control which byte is being accessed.
 ### Instruction register
 The instruction register is an 8-bit comprised of two 74LS173s. Unlike other registers, this register is write-only (the contents cannot be put out on the data bus). The output of this register is fed directly into the control logic.
 ### Program counter
 The program counter is a 16-bit counter. It is made of 4 74LS161 counters. Each byte is treated like a normal register. PC1 is the low byte, and PC2 is the high byte. The program counter is used to keep track of where the computer is in a program. During a jump instruction, the program counter is loaded with a new memory address.
-###Output register
+### Output register
 The output register is a write-only 8-bit register comprised of two 74LS173s. The outputs of the '173s are connected to 4 7-segment displays through some additional circuitry. The logic that drives the displays is almost identical to Ben Eater's original design.
 ### Stack Pointer
 The stack pointer is an 8-bit register comprised of two 74LS169 counters. It can be written to directly, or it can increment and decrement the current value. This register is used to hold the stack pointer.
