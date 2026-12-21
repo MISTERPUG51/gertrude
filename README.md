@@ -31,11 +31,11 @@ Gertrude's ALU is probably the most complex part of the computer. I could have b
 To add and subtract bytes, Gertrude uses two 74LS283 4-bit adders, and two 74LS86 XOR gates. The accumulator output is connected directly to the A inputs of the adders. The B inputs are connected to the outputs of the 74LS86 XOR gates. The A inputs of the XOR gates are connected to the B register. The B inputs are all connected to the subtract signal. When the subtract signal goes high, the data coming from the B register is inverted before entering the adders. The subtract signal is also connected to the Carry In pin on the lower adder.
 
 The outputs of the 74LS283 adders are treated as one 8-bit read-only register (the sum register). They are connected to the bus through a 74LS245 buffer.
-##### Adding a byte to the accumulator
+#### Adding a byte to the accumulator
 When adding a value to the accumulator, Gertrude does 2 steps:
 1. Load the operand into the B register.
 2. Store the SUM register into the accumulator while keeping the subtract signal inactive. The flags are updated during the same clock cycle.
-##### Subtracting a byte from the accumulator
+#### Subtracting a byte from the accumulator
 When subtracting a byte from the accumulator, Gertrude does 2 steps, just like adding:
 1. Load the operand into the B register.
 2. Store the SUM register into the accumulator while keeping the subtract signal active. Just like adding, the flags are updated during the same clock cycle.
