@@ -194,3 +194,55 @@ The PCB version of Gertrude is made up of multiple modules which are connected t
 |30   |MAR2 OUT           |62   |Data bus (D5)                                    |
 |31   |Memory OUT         |63   |Data bus (D6)                                    |
 |32   |PC1 OUT            |64   |Data bus (D7)                                    |
+
+## Instructions
+
+
+
+| Opcode | Instruction | Description |
+| :---- | :---- | :---- |
+| 00 | LDAB | Load A (accumulator) from next byte |
+| 01 | LDBB | Load B from next byte |
+| 02 | LDXB | Load X (index register) from next byte |
+| 03 | LDSB | Load S (stack pointer) from next byte |
+| 04 | LDAM | Load A (accumulator) from memory location |
+| 05 | LDBM | Load B from memory location |
+| 06 | LDXM | Load X (index register) from memory location |
+| 07 | LDSM | Load S (stack pointer) from memory location |
+| 08 | ADD | Store A+B in A (updates flags) |
+| 09 | SUB | Store A-B in A (updates flags) |
+| 0A | OR | Store A\|B in A |
+| 0B | AND | Store A\&B in A |
+| 0C | ROL | Rotate A left |
+| 0D | ROR | Rotate A right |
+| 0E | XOR | Store A^B in A |
+| 0F | NOT | Store A\~ in A (overwrites B register) |
+| 10 | CSUB | Update flags for result of A-B, but accumulator does not change |
+| 11 | STA | Store A (accumulator) to memory location |
+| 12 | STB | Store B to memory location |
+| 13 | STX | Store X (index register) to memory location |
+| 14 | STS | Store S (stack pointer) to memory location |
+| 15 | STIA | Store input register A to memory location |
+| 16 | STIB | Store input register B to memory location |
+| 17 | OUTA | Output A |
+| 18 | OUTB | Output B |
+| 19 | OUTX | Output X |
+| 1A | OUTS | Output S |
+| 1B | PUSA* | Push A onto stack |
+| 1C | PUSB* | Push B onto stack |
+| 1D | PUSX* | Push X onto stack |
+| 1E | PUSS* | Push S onto stack |
+| 1F | PUIA* | Push input register A onto stack |
+| 20 | PUIB* | Push input register B onto stack |
+| 21 | POPA* | Pop A off of stack |
+| 22 | POPB* | Pop B off of stack |
+| 23 | POPX* | Pop X off of stack |
+| 24 | POPS* | Pop S off of stack |
+| 25 | INC | Increment X |
+| 26 | DEC | Decrement X |
+| 27 | JMP | Jump to memory location |
+| 28 | JMPZ | Jump to memory location if zero flag is set|
+| 29 | JMPC | Jump to memory location if carry flag is set|
+| 2A | HALT | Halt computer |
+
+*Not implemented yet
