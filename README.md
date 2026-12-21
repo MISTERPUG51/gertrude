@@ -73,4 +73,5 @@ This is the current memory map:
 |6000-7FFF    |ROM (duplicate)|
 |8000-FEFF    |RAM (WRAM)     |
 |FF00-FFFF    |RAM (stack)    |
+
 Because of the way I have the address decoding set up, the AT28C64B EEPROM occupies half of the address space despite only holding a quarter of that data.
