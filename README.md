@@ -79,4 +79,9 @@ The ROM is an AT28C64B 8KiB EEPROM, and the RAM is a CY62256 32KiB SRAM. Because
 ### Control signal wiring/address decoding circuitry
 The Memory OUT (active low) signal is connected directly to the active low Output Enable signals on both the EEPROM and the SRAM. The Memory IN (active high) signal is connected to the input of a NAND gate. The other input of the gate is connected to the system clock. The output of the NAND gate is fed into the active low Write Enable pin on the SRAM. The A15 line from the memory address (bit 7 of MAR2) is connected to the active low Chip Enable input on the EEPROM. An inverted copy of A15 is connected to the active low Chip Select input on the SRAM.
 
-
+## Control logic
+The control logic drives all 48 (I told you this design was inefficient!) of Gertrude's control signals.
+### Microinstruction counter
+The microinstruction counter consists of a single 74LS161 4-bit counter. It determines which step of the current instruction is being executed. This counter increments every clock cycle on the falling edge of the clock (the rising edge of the inverted clock signal).
+### Instruction register
+This register holds the current instruction. More on this register can be found above in the "Overview of Registers" section.
