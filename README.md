@@ -10,3 +10,5 @@ The accumulator is an 8-bit register comprised of two 74LS173s. A 74LS245 buffer
 The B register is an 8-bit register comprised of two 74LS173s. A 74LS245 buffer IC is used to connect the B register output to the bus. This register is mostly used to store an operand for use with an ALU operation.
 ### Sum register
 The sum register is an 8-bit read-only register. More information about this register can be found in the section about the ALU.
+### C/D registers
+The C and D registers are identical to the A and B registers, but they are not connected to the ALU. These registers are usually used to temporarily store a memory address during execution of certain instructions. You can use these registers in programs, as long as you do not use any instructions that overwrite the data stored in them.
