@@ -103,3 +103,8 @@ Three EEPROMs (2 AT28C256s and 1 AT28C64B) are used to drive the 48-bit control 
 |A11|INS7      |
 |A12|Zero flag |
 |A13|Carry flag|
+
+S0-S3 = microinstruction/step counter bits, INS0-7 = instruction bits
+
+Since these three EEPROMs only give 24 outputs, some additional circuitry is required in order for them to drive 48 control signals. Each nibble of the first EEPROM output is used to select one control signal. This is achieved by using 4 74LS138 decoder ICs. Each pair of decoders decodes one nibble from the EEPROM. This allows the first EEPROM to drive 32 control signals, with 2 active at any given time. EEPROMs 2 and 3 are connected directly to control signals.
+
