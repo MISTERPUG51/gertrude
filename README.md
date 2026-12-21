@@ -108,9 +108,9 @@ S0-S3 = microinstruction/step counter bits, INS0-7 = instruction bits
 
 Since these three EEPROMs only give 24 outputs, some additional circuitry is required in order for them to drive 48 control signals. Each nibble of the first EEPROM output is used to select one control signal. This is achieved by using 4 74LS138 decoder ICs. Each pair of decoders decodes one nibble from the EEPROM. The lower nibble is used to select a register to output to the bus, and the high nibble is used to select a register to load from the bus. This allows the first EEPROM to drive 32 control signals, with 2 active at any given time. EEPROMs 2 and 3 are connected directly to control signals.
 
-All of the signals that come out of the decoders and EEPROMs 2 and 3 are active low. Control signals that need to be active high (like the Memory IN signal) are fed into inverters.
+All of the signals that come out of the decoders and EEPROMs 2 and 3 are active low. Control signals that need to be active high (like the Memory IN signal) are fed into inverters (except for the HALT signal, which I'll explain later).
 
-Below are tables for all of the control signals. In these tables, all signals are active low unless otherwise specified.
+Below are tables for all of the control signals. In the first table, all signals are active low unless otherwise specified.
 #### EEPROM 1
 
 |Register #|High nibble (IN)    |Low nibble (OUT)|
@@ -131,3 +131,18 @@ Below are tables for all of the control signals. In these tables, all signals ar
 |D         |Unused              |ROR (ALU)       |
 |E         |Unused              |XOR (ALU)       |
 |F         |NONE                |NONE            |
+
+#### EEPROM 2
+
+|Bit #|Control signal               |Active           |
+|-----|-----------------------------|-----------------|
+|0    |Halt                         |High             |
+|1    |Subtract                     |High             |
+|2    |Program counter enable       |High             |
+|3    |Flags IN                     |Low              |
+|4    |Index/Stack Pointer Direction|High=Down, Low=Up|
+|5    |Subtract              |High  |
+|6    |Subtract              |High  |
+|7    |Subtract              |High  |
+|8    |Subtract              |High  |
+|9    |Subtract              |High  |
