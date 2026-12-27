@@ -1,3 +1,4 @@
+Note: I'm already playing around with ideas for a new homebrew computer project in my head, so this one probably wont see much work aside from some testing and maybe a hardware revision or two.
 # Gertrude
 Gertrude is a TTL-based computer with no CPU. It is based on [Ben Eater's 8-bit CPU project](https://eater.net/8bit), but I added a lot of stuff to it. Some of the things I added include a 16-bit memory address space, multiple registers, and a stack pointer.
 
